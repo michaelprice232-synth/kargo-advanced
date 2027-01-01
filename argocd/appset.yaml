@@ -6,7 +6,7 @@ metadata:
 spec:
   generators:
   - git:
-      repoURL: https://github.com/akuity/kargo-advanced.git
+      repoURL: https://github.com/michaelprice232-synth/kargo-advanced.git
       revision: HEAD
       directories:
       - path: env/*
@@ -17,12 +17,10 @@ spec:
         kargo.akuity.io/authorized-stage: kargo-advanced:{{path.basename}}
     spec:
       destination:
+        name: in-cluster
         namespace: guestbook-{{path.basename}}
-        # Specify either a cluster destination name or server address:
-        # name: REPLACEME
-        # server: https://REPLACEME
       project: guestbook
       source:
-        path: ./
-        repoURL: https://github.com/akuity/kargo-advanced.git
-        targetRevision: env/{{path.basename}}
+        path: env/{{path.basename}}
+        repoURL: https://github.com/michaelprice232-synth/kargo-advanced.git
+        targetRevision: HEAD
