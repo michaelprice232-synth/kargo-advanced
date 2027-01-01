@@ -21,6 +21,6 @@ spec:
         namespace: guestbook-{{path.basename}}
       project: guestbook
       source:
-        path: env/{{path.basename}}
         repoURL: https://github.com/michaelprice232-synth/kargo-advanced.git
-        targetRevision: HEAD
+        targetRevision: env/{{path.basename}}
+        path: ./
